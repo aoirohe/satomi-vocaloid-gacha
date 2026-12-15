@@ -1,0 +1,122 @@
+
+/* ===== 基本設定 ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Arial", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: linear-gradient(135deg, #fff0f6, #f3eaff, #ffffff);
+  color: #72516f;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+/* ===== タイトル ===== */
+header {
+  padding: 25px 10px;
+}
+
+.sub-title {
+  color: #c18ac7;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  color: #e58caf;
+  font-size: 25px;
+  line-height: 1.5;
+}
+
+header p:last-child {
+  font-size: 13px;
+}
+
+/* ===== ガチャエリア ===== */
+.gacha-area {
+  background: #ffffff;
+  border: 3px solid #f5d5e7;
+  border-radius: 25px;
+  padding: 30px 15px;
+  box-shadow: 0 7px 20px #e7c9e5;
+}
+
+.capsule {
+  width: 145px;
+  height: 145px;
+  margin: 10px auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb9d5, #d9b9ff);
+  border: 7px solid #ffffff;
+  box-shadow: 0 5px 15px #d9b8d8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+}
+
+#message {
+  font-size: 14px;
+  color: #a47ca7;
+}
+
+/* ===== ボタン ===== */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #f5a9ca, #cba8f4);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px #e5c8e8;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* ===== 結果・曲一覧 ===== */
+.result-area,
+.collection-area {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 22px 15px;
+  margin-top: 22px;
+  box-shadow: 0 5px 15px #ead9ed;
+}
+
+h2 {
+  color: #d98cb7;
+  font-size: 19px;
+}
+
+#results,
+#song-list {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 25px;
+  color: #c18ac7;
+  font-size: 12px;
+}
