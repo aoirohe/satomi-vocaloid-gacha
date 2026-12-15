@@ -1,49 +1,90 @@
 
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>さとみくん ボカロ予習ガチャ</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="container">
-    <header>
-      <p class="sub-title">SATOMI VOCALOID PROJECT</p>
-      <h1>🎀 歌みた予習ガチャ 🎀</h1>
-      <p>ライブで聴けるかも？気になる曲を予習しよう！</p>
-    </header>
+const songs = [
+  // ===== ニコニコ動画・ソロ =====
+  {title:"ヤキモチの答え",artist:"HoneyWorks",originalVocal:"GUMI",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画","YouTube"],satomiUrl:""},
+  {title:"バッド・ダンス・ホール",artist:"カラスヤサボウ",originalVocal:"鏡音リン",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画"],satomiUrl:""},
+  {title:"ヒバナ",artist:"DECO*27",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画"],satomiUrl:""},
+  {title:"リバーシブル・キャンペーン",artist:"DECO*27",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画"],satomiUrl:""},
+  {title:"プロトディスコ",artist:"ぬゆり",originalVocal:"flower",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画"],satomiUrl:""},
+  {title:"曖昧劣情Lover",artist:"koyori（電ポルP）",originalVocal:"flower",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画"],satomiUrl:""},
+  {title:"ロキ",artist:"みきとP",originalVocal:"鏡音リン・みきとP",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画","YouTube"],satomiUrl:""},
+  {title:"ハローディストピア",artist:"まふまふ",originalVocal:"鏡音リン・鏡音レン",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画"],satomiUrl:""},
+  {title:"アイのシナリオ",artist:"HoneyWorks",originalVocal:"CHiCO",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画"],satomiUrl:""},
+  {title:"乙女解剖",artist:"DECO*27",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["ニコニコ動画","YouTube"],satomiUrl:""},
 
-    <section class="gacha-area">
-      <div id="capsule" class="capsule">🎁</div>
-      <p id="message">何が出るかはお楽しみ！</p>
+  // ===== さとみくんソロYouTube =====
+  {title:"アウトサイダー",artist:"Eve",originalVocal:"Eve",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"一騎当千",artist:"梅とら",originalVocal:"巡音ルカ・初音ミク・GUMI・IA・鏡音リン",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"命に嫌われている。",artist:"カンザキイオリ",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"ファンサ",artist:"HoneyWorks",originalVocal:"mona（CV：夏川椎菜）",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"少女レイ",artist:"みきとP",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"コールボーイ",artist:"syudou",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"KING",artist:"Kanaria",originalVocal:"GUMI",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"うっせぇわ",artist:"syudou",originalVocal:"Ado",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"エンヴィーベイビー",artist:"Kanaria",originalVocal:"GUMI",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"アイロニ",artist:"すこっぷ",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"ヴァンパイア",artist:"DECO*27",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"シル・ヴ・プレジデント",artist:"ナナホシ管弦楽団",originalVocal:"P丸様。",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"グッバイ宣言",artist:"Chinozo",originalVocal:"flower",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"フォニイ",artist:"ツミキ",originalVocal:"可不",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"阿修羅ちゃん",artist:"Neru",originalVocal:"Ado",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"パラサイト",artist:"DECO*27",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"バレリーコ",artist:"みきとP",originalVocal:"GUMI",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"ロウワー",artist:"ぬゆり",originalVocal:"flower",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"可愛くてごめん",artist:"HoneyWorks",originalVocal:"ちゅーたん（CV：早見沙織）",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"強風オールバック",artist:"ゆこぴ",originalVocal:"歌愛ユキ",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"シャンティ",artist:"wotaku",originalVocal:"KAITO",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"ハオ",artist:"DECO*27",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"ルマ",artist:"かいりきベア",originalVocal:"鏡音リン",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"ダーリンダンス",artist:"かいりきベア",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"神っぽいな",artist:"ピノキオピー",originalVocal:"初音ミク",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
+  {title:"だいよげん",artist:"みきとP",originalVocal:"ころん（すとぷり）",rarity:"SSR",category:"個人歌ってみた",tags:["YouTube"],satomiUrl:""},
 
-      <div class="buttons">
-        <button id="one-pull">1回ガチャ</button>
-        <button id="ten-pull">10連ガチャ</button>
-      </div>
-    </section>
+  // ===== コラボYouTube =====
+  {title:"ロメオ",artist:"HoneyWorks",originalVocal:"LIP×LIP（勇次郎・愛蔵）",rarity:"SSR",category:"コラボ歌ってみた",tags:["YouTube","コラボ"],satomiUrl:""},
+  {title:"にっこり^^調査隊のテーマ",artist:"じーざすP（ワンダフル☆オポチュニティ！）",originalVocal:"鏡音リン・鏡音レン",rarity:"SSR",category:"コラボ歌ってみた",tags:["YouTube","コラボ"],satomiUrl:""},
+  {title:"ドーナツホール",artist:"ハチ",originalVocal:"GUMI",rarity:"SSR",category:"コラボ歌ってみた",tags:["YouTube","コラボ"],satomiUrl:""},
+  {title:"ヤンキーボーイ・ヤンキーガール",artist:"トーマ",originalVocal:"GUMI",rarity:"SSR",category:"コラボ歌ってみた",tags:["YouTube","コラボ"],satomiUrl:""},
+  {title:"ジュリエッタ",artist:"HoneyWorks",originalVocal:"LIP×LIP（勇次郎・愛蔵）",rarity:"SSR",category:"コラボ歌ってみた",tags:["YouTube","コラボ"],satomiUrl:""},
+  {title:"MAFIA",artist:"wotaku",originalVocal:"初音ミク",rarity:"SSR",category:"コラボ歌ってみた",tags:["YouTube","コラボ"],satomiUrl:""},
+  {title:"メランコリック",artist:"Junky",originalVocal:"鏡音リン",rarity:"SSR",category:"コラボ歌ってみた",tags:["YouTube","コラボ"],satomiUrl:""},
 
-    <section class="result-area">
-      <h2>🎵 ガチャ結果</h2>
-      <div id="results">
-        <p>ここに結果が表示されるよ！</p>
-      </div>
-    </section>
+  // ===== コラボ・ニコニコ動画 =====
+  {title:"聖槍爆裂ボーイ",artist:"れるりり・もじゃ",originalVocal:"鏡音レン",rarity:"SSR",category:"コラボ歌ってみた",tags:["ニコニコ動画","コラボ"],satomiUrl:""},
+  {title:"虎視眈々",artist:"梅とら",originalVocal:"巡音ルカ・初音ミク・GUMI・IA・鏡音リン",rarity:"SSR",category:"コラボ歌ってみた",tags:["ニコニコ動画","コラボ"],satomiUrl:""},
+  {title:"神様の云う通り",artist:"TOKOTOKO（西沢さんP）",originalVocal:"GUMI",rarity:"SSR",category:"コラボ歌ってみた",tags:["ニコニコ動画","コラボ"],satomiUrl:""},
+  {title:"心做し",artist:"蝶々P",originalVocal:"GUMI",rarity:"SSR",category:"コラボ歌ってみた",tags:["ニコニコ動画","コラボ"],satomiUrl:""},
 
-    <section class="collection-area">
-      <h2>📖 曲一覧</h2>
-      <p>収録曲をチェックしよう！</p>
-      <div id="song-list"></div>
-    </section>
+  // ===== すとぷりYouTube =====
+  {title:"推しの魔法",artist:"HoneyWorks",originalVocal:"LIP×LIP（勇次郎・愛蔵）",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"ラヴィ",artist:"すりぃ",originalVocal:"鏡音レン",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"猫猫的宇宙論",artist:"ナユタン星人",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"千本桜",artist:"黒うさP",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"ダンスロボットダンス",artist:"ナユタン星人",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"東京ウインターセッション",artist:"HoneyWorks",originalVocal:"告白実行委員会キャラクター6名",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"彗星ハネムーン",artist:"ナユタン星人",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"Blessing",artist:"halyosy",originalVocal:"初音ミク・鏡音リン・鏡音レン・巡音ルカ・KAITO・MEIKO",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"酔いどれ知らず",artist:"Kanaria",originalVocal:"GUMI",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"きょうもハレバレ",artist:"ふわりP",originalVocal:"GUMI",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"木星のビート",artist:"ナユタン星人",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"チーズ",artist:"Chinozo",originalVocal:"可不",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"Mr.Music",artist:"れるりり・ロンチーノ＝ペペ",originalVocal:"初音ミク・巡音ルカ・鏡音リン・鏡音レン・GUMI・歌愛ユキ",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"金星のダンス",artist:"ナユタン星人",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"おちゃめ機能",artist:"ゴジマジP",originalVocal:"重音テト",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"パーフェクト生命",artist:"ナユタン星人",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"メロメロイド",artist:"かいりきベア",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"エゴロック",artist:"すりぃ",originalVocal:"鏡音レン",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"病み垢ステロイド",artist:"かいりきベア",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"のぼせもんHERO",artist:"チバニャン・Giga",originalVocal:"鏡音レン・ずんだもん",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"これ青春アンダースタンド",artist:"HoneyWorks",originalVocal:"CHiCO・sana",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"神のまにまに",artist:"れるりり",originalVocal:"初音ミク・鏡音リン・GUMI",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"メズマライザー",artist:"サツキ",originalVocal:"初音ミク・重音テトSV",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"エスパーエスパー",artist:"ナユタン星人",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"ロミオとシンデレラ",artist:"doriko",originalVocal:"初音ミク",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
+  {title:"Beyond the way",artist:"Giga・q*Left",originalVocal:"初音ミク・鏡音リン・鏡音レン",rarity:"SSR",category:"すとぷり歌唱",tags:["YouTube","すとぷり"],satomiUrl:""},
 
-    <footer>
-      <p>Have fun listening! ♡</p>
-    </footer>
-  </main>
+  // ===== アルバム特典 =====
+  {title:"ワールド・ランプシェード",artist:"buzzG",originalVocal:"GUMI",rarity:"SSR",category:"アルバム特典",tags:["アルバム特典"],satomiUrl:""}
+];
 
-  <script src="songs.js"></script>
-  <script src="gacha.js"></script>
-</body>
-</html>
+window.songs = songs;
