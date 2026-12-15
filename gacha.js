@@ -68,17 +68,39 @@ function showSongList() {
 
     addInfo("タグ", formatTags(song.tags));
 
-    if (song.satomiUrl) {
-      const link = document.createElement("a");
+    if (song.youtubeUrl && song.niconicoUrl) {
+  const youtube = document.createElement("p");
+  const youtubeLink = document.createElement("a");
 
-      link.href = song.satomiUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "さとみくんの歌唱動画を聴く";
+  youtubeLink.href = song.youtubeUrl;
+  youtubeLink.target = "_blank";
+  youtubeLink.rel = "noopener noreferrer";
+  youtubeLink.textContent = "YouTubeで聴く";
 
-      info.appendChild(link);
-    }
+  youtube.appendChild(youtubeLink);
+  info.appendChild(youtube);
 
+  const niconico = document.createElement("p");
+  const niconicoLink = document.createElement("a");
+
+  niconicoLink.href = song.niconicoUrl;
+  niconicoLink.target = "_blank";
+  niconicoLink.rel = "noopener noreferrer";
+  niconicoLink.textContent = "ニコニコ動画で聴く";
+
+  niconico.appendChild(niconicoLink);
+  info.appendChild(niconico);
+
+} else if (song.satomiUrl) {
+  const link = document.createElement("a");
+
+  link.href = song.satomiUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "さとみくんの歌唱動画を聴く";
+
+  info.appendChild(link);
+}
     const label = document.createElement("label");
 
     label.style.display = "block";
