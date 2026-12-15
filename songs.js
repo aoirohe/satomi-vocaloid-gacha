@@ -87,4 +87,98 @@ const songs = [
   {title:"ワールド・ランプシェード",artist:"buzzG",originalVocal:"GUMI",rarity:"SSR",category:"アルバム特典",tags:["アルバム特典"],satomiUrl:""}
 ];
 
+
+const urlMap = {
+  // ニコニコ動画・ソロ
+  "ヤキモチの答え": "https://nico.ms/sm28065651?ref=other_cap_off",
+  "バッド・ダンス・ホール": "https://nico.ms/sm28290689?ref=other_cap_off",
+  "ヒバナ": "https://nico.ms/sm31757306?ref=other_cap_off",
+  "リバーシブル・キャンペーン": "https://nico.ms/sm32545703?ref=other_cap_off",
+  "プロトディスコ": "https://nico.ms/sm32662642?ref=other_cap_off",
+  "曖昧劣情Lover": "https://nico.ms/sm32786401?ref=other_cap_off",
+  "ロキ": "https://nico.ms/sm32949396?ref=other_cap_off",
+  "ハローディストピア": "https://nico.ms/sm33462311?ref=other_cap_off",
+  "アイのシナリオ": "https://nico.ms/sm34312939?ref=other_cap_off",
+  "乙女解剖": "https://nico.ms/sm34573263?ref=other_cap_off",
+
+  // さとみくんソロYouTube
+  "アウトサイダー": "https://youtu.be/kDDTSbHLPwI?si=TBaf_4WHllZJwnsL",
+  "一騎当千": "https://www.youtube.com/watch?v=T3ayFkCeIc8",
+  "命に嫌われている。": "https://youtu.be/8WCGn-mnaZ0?si=xJCYkPUCelW-jXua",
+  "ファンサ": "https://www.youtube.com/watch?v=5qgpb-sd-Y8",
+  "少女レイ": "https://youtu.be/2s-Sda59l_k?si=u3iXR72Kt-3B32zn",
+  "コールボーイ": "https://youtu.be/4x-SrYXTR3s?si=0Ed8NQVAAsF2FIYx",
+  "KING": "https://youtu.be/HPr5Pz3r3-Y?si=ikKAr53vh-RssHgI",
+  "うっせぇわ": "https://www.youtube.com/watch?v=9Lb4LttQA70",
+  "エンヴィーベイビー": "https://youtu.be/_UzgqWK1sb4?si=zt875DNZM-PrbnRf",
+  "アイロニ": "https://youtu.be/pb5PnrWpNiE?si=nxRZ4jjiwg2lv0fa",
+  "ヴァンパイア": "https://www.youtube.com/watch?v=ExfX7pATe8w",
+  "シル・ヴ・プレジデント": "https://youtu.be/Wab3_aftKqg?si=AxJ2i2BxouLKz8Iy",
+  "グッバイ宣言": "https://youtu.be/5jIxQfNmxEo?si=D3HtJgaTv9lllLKw",
+  "フォニイ": "https://www.youtube.com/watch?v=b_2j9bNRZwg",
+  "阿修羅ちゃん": "https://www.youtube.com/watch?v=uzFSCvArFEM",
+  "パラサイト": "https://www.youtube.com/watch?v=UPP2Sm2YUII",
+  "バレリーコ": "https://www.youtube.com/watch?v=kwwJeGXu7i4",
+  "ロウワー": "https://www.youtube.com/watch?v=Wl_4Zuqrej0",
+  "可愛くてごめん": "https://www.youtube.com/watch?v=0bGibS0r3zc",
+  "強風オールバック": "https://youtu.be/hRSDe7lTVGY?si=fmT3s4DpY_7aFgEb",
+  "シャンティ": "https://youtu.be/76QcForPRn4?si=hsfwfaeOqaL8JGEv",
+  "ハオ": "https://youtu.be/uc5sQXciI8M?si=8Lb7Vsc4RGIiiC_5",
+  "ルマ": "https://youtu.be/4yuHcaUaxV0?si=LsGRr4RV67W_ORY7",
+  "ダーリンダンス": "https://www.youtube.com/watch?v=rh2gUoDQdfI",
+  "神っぽいな": "https://youtu.be/bkK86DZMUaM?si=Nr4isQkFn22aI8RR",
+  "だいよげん": "https://youtu.be/b5lSo2FE5BY?si=Iz_gM3KrRrgZnY4w",
+
+  // コラボYouTube
+  "ロメオ": "https://youtu.be/ZMqrvU8mw0s?si=lYY8eJ9Nn-DNC6-S",
+  "にっこり^^調査隊のテーマ": "https://youtu.be/8bnA-XMTMxc?si=j9s9pKbb15iDUnJQ",
+  "ドーナツホール": "https://youtu.be/R9nX_k3IJgM?si=G5zp4xAKgYIeFBY9",
+  "ヤンキーボーイ・ヤンキーガール": "https://www.youtube.com/watch?v=ehjntDd8XOY",
+  "ジュリエッタ": "https://youtu.be/O0vmrFVudyI?si=_EgDUL5tljIol9n8",
+  "MAFIA": "https://youtu.be/E8mXsy20ElU?si=bA6oWNi9i7xFhAGB",
+  "メランコリック": "https://youtu.be/8oROjH3KGX4?si=qifAtd4TJAoSNJLZ",
+
+  // コラボ・ニコニコ動画
+  "聖槍爆裂ボーイ": "https://nico.ms/sm35778135?ref=other_cap_off",
+  "虎視眈々": "https://nico.ms/sm33161063?ref=other_cap_off",
+  "神様の云う通り": "https://nico.ms/sm29619735?ref=other_cap_off",
+  "心做し": "https://nico.ms/sm28702701?ref=other_cap_off",
+
+  // すとぷりYouTube
+  "推しの魔法": "https://youtu.be/Ef38HjC5qrY?si=vpjskeC3DDD-vONd",
+  "ラヴィ": "https://youtu.be/wQoe31Sh6IY?si=VZV3Kceep4GKh8N-",
+  "猫猫的宇宙論": "https://youtu.be/CZBEaHayX-I?si=ZM3XR9fzhmKDywuK",
+  "千本桜": "https://youtu.be/unEPYksk9kk?si=Ggq2eZIjZGcPIvZN",
+  "ダンスロボットダンス": "https://youtu.be/zARo2_wEyRQ?si=pp0UUJRcDujBSAZJ",
+  "東京ウインターセッション": "https://youtu.be/awARALSbugs?si=509LIPyP3cwDs0pv",
+  "彗星ハネムーン": "https://youtu.be/d7MLoNxK7to?si=X-ePPU18VI2Tpth4",
+  "Blessing": "https://youtu.be/qVscfzXiQik?si=If1liWjoB3K3FDVN",
+  "酔いどれ知らず": "https://youtu.be/XqFd5Y4Vvhk?si=CFlDqBo7y2lhR7aC",
+  "きょうもハレバレ": "https://youtu.be/Z8AjtWfNIrE?si=hdiVz-D5YbEFOhPu",
+  "木星のビート": "https://youtu.be/QhgNIOzj78o?si=2Naw2xAeIIpOR609",
+  "チーズ": "https://youtu.be/5vn_KoYg9fw?si=oUd5GJ7pE1MQQ6Vj",
+  "Mr.Music": "https://youtu.be/R9UMmZ5nCfM?si=a_cgpjEaYa-YXP5I",
+  "金星のダンス": "https://youtu.be/ICuLhf1OckI?si=ONhwg6KalFoy17Jq",
+  "おちゃめ機能": "https://youtu.be/wC2AcxFPj_Q?si=Hb6ZRxQnl5K4n3Fk",
+  "パーフェクト生命": "https://youtu.be/wJVBWqYa1jU?si=FCquGQluZN21q3NW",
+  "メロメロイド": "https://youtu.be/8ZGETowBneU?si=K-U57RtOEfwPKu9N",
+  "エゴロック": "https://youtu.be/1FZhm4w_3U0?si=Vo9tRWtJ-bm-_2To",
+  "病み垢ステロイド": "https://youtu.be/yGZCJ7oeP1o?si=Gn0sPKjE5ddcCI0t",
+  "のぼせもんHERO": "https://youtu.be/pIpdQELp4TM?si=Tks_78jXKFRRTgwm",
+  "これ青春アンダースタンド": "https://youtu.be/-eYwY6v0KPc?si=7DPPBegykM7Pe1Wz",
+  "神のまにまに": "https://youtu.be/sqMBIBcgYWY?si=OWW2xFSKKnDSVLoq",
+  "メズマライザー": "https://youtu.be/38Y1c6mcE4M?si=uLOFsJyDleTMVqQq",
+  "エスパーエスパー": "https://youtu.be/ZgxkUFvn0K8?si=ayiR0flLj4FTlfjp",
+  "ロミオとシンデレラ": "https://youtu.be/_g6prm-qBVY?si=7GFfBtn7-LUn4YNr",
+  "Beyond the way": "https://youtu.be/zl2h4sAhSR4?si=DfEcqzVSLW88NUO1",
+
+  // アルバム特典
+  "ワールド・ランプシェード": "https://youtu.be/eC0vbedkczM?si=ConmbJX_WMcPC5-F"
+};
+
+songs.forEach(song => {
+  song.satomiUrl = urlMap[song.title] || "";
+});
+
 window.songs = songs;
+
