@@ -11,23 +11,41 @@ const songList = document.getElementById("song-list");
 const message = document.getElementById("message");
 const capsule = document.getElementById("capsule");
 
-// ===== 曲一覧を表示 =====
+// ===== タグの日本語表示 =====
 
+const tagNames = {
+  niconico: "ニコニコ動画",
+  YouTube: "YouTube",
+  strawberry: "すとぷり",
+  collaboration: "コラボ",
+  album: "アルバム特典"
+};
+
+function formatTags(tags) {
+  return (tags || [])
+    .map(tag => tagNames[tag] || tag)
+    .join("・");
+}
+
+// ===== 曲一覧を表示 =====
 
 function showSongList() {
   songList.replaceChildren();
 
-  songs.forEach((song, index) => {
+  songs.forEach(song => {
     const item = document.createElement("details");
+
     item.style.padding = "12px";
     item.style.margin = "8px 0";
     item.style.borderRadius = "12px";
     item.style.background = "#fff0f7";
 
     const heading = document.createElement("summary");
+
     heading.style.cursor = "pointer";
     heading.style.fontWeight = "bold";
     heading.textContent = `${song.rarity || "R"}　${song.title}`;
+
     item.appendChild(heading);
 
     const info = document.createElement("div");
@@ -40,54 +58,59 @@ function showSongList() {
     }
 
     addInfo("原曲アーティスト", song.artist || song.creator);
+
     addInfo(
       "原曲ボーカル",
       song.originalVocal || song.vocal || song.singer
     );
+
     addInfo("分類", song.category || song.type);
 
-    const tagNames = {
-      niconico: "ニコニコ動画",
-      YouTube: "YouTube",
-      strawberry: "すとぷり",
-      collaboration: "コラボ",
-      album: "アルバム特典"
-    };
-
-    const tags = (song.tags || [])
-      .map(tag => tagNames[tag] || tag)
-      .join("・");
-
-    addInfo("タグ", tags);
+    addInfo("タグ", formatTags(song.tags));
 
     if (song.satomiUrl) {
       const link = document.createElement("a");
+
       link.href = song.satomiUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "さとみくんの歌唱動画を聴く";
+
       info.appendChild(link);
     }
 
     const label = document.createElement("label");
+
     label.style.display = "block";
     label.style.marginTop = "10px";
 
     const check = document.createElement("input");
+
     check.type = "checkbox";
-    check.checked = false;
 
     label.appendChild(check);
-    label.appendChild(document.createTextNode(" 予習済み"));
+    label.appendChild(
+      document.createTextNode(" 予習済み")
+    );
 
     info.appendChild(label);
+
     item.appendChild(info);
     songList.appendChild(item);
   });
 }
 
+// ===== 1曲抽選 =====
 
-  const index = Math.floor(Math.random() * remainingSongs.length);
+function drawSong() {
+  if (remainingSongs.length === 0) {
+    return null;
+  }
+
+  const index = Math.floor(
+    Math.random() * remainingSongs.length
+  );
+
   const selected = remainingSongs[index];
 
   remainingSongs.splice(index, 1);
@@ -102,30 +125,40 @@ function showResults() {
 
   results.forEach(song => {
     const card = document.createElement("div");
+
     card.style.padding = "12px";
     card.style.margin = "10px 0";
     card.style.borderRadius = "14px";
     card.style.background = "#fff0f7";
 
     const title = document.createElement("strong");
-    title.textContent = `${song.rarity}　${song.title}`;
+
+    title.textContent = `${song.rarity || "R"}　${song.title}`;
+
     card.appendChild(title);
 
     const artist = document.createElement("p");
-    artist.textContent = song.artist || "ボカロP：未登録";
+
+    artist.textContent =
+      `原曲アーティスト：${song.artist || song.creator || "未登録"}`;
+
     card.appendChild(artist);
 
     const tag = document.createElement("small");
-    tag.textContent = (song.tags || []).join("・");
+
+    tag.textContent = formatTags(song.tags);
+
     card.appendChild(tag);
 
     if (song.satomiUrl) {
       const link = document.createElement("p");
       const a = document.createElement("a");
+
       a.href = song.satomiUrl;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = "歌唱動画を聴く";
+
       link.appendChild(a);
       card.appendChild(link);
     }
@@ -157,6 +190,7 @@ function playGacha(count) {
   }
 
   capsule.textContent = "💖";
+
   message.textContent =
     `${results.length}曲ゲット！ 残り${remainingSongs.length}曲`;
 
