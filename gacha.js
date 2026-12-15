@@ -13,22 +13,79 @@ const capsule = document.getElementById("capsule");
 
 // ===== 曲一覧を表示 =====
 
+
 function showSongList() {
   songList.replaceChildren();
 
-  songs.forEach(song => {
-    const item = document.createElement("p");
-    item.textContent = `${song.title}　[${song.rarity}]`;
+  songs.forEach((song, index) => {
+    const item = document.createElement("details");
+    item.style.padding = "12px";
+    item.style.margin = "8px 0";
+    item.style.borderRadius = "12px";
+    item.style.background = "#fff0f7";
+
+    const heading = document.createElement("summary");
+    heading.style.cursor = "pointer";
+    heading.style.fontWeight = "bold";
+    heading.textContent = `${song.rarity || "R"}　${song.title}`;
+    item.appendChild(heading);
+
+    const info = document.createElement("div");
+    info.style.padding = "10px 4px";
+
+    function addInfo(label, value) {
+      const p = document.createElement("p");
+      p.textContent = `${label}：${value || "未登録"}`;
+      info.appendChild(p);
+    }
+
+    addInfo("原曲アーティスト", song.artist || song.creator);
+    addInfo(
+      "原曲ボーカル",
+      song.originalVocal || song.vocal || song.singer
+    );
+    addInfo("分類", song.category || song.type);
+
+    const tagNames = {
+      niconico: "ニコニコ動画",
+      YouTube: "YouTube",
+      strawberry: "すとぷり",
+      collaboration: "コラボ",
+      album: "アルバム特典"
+    };
+
+    const tags = (song.tags || [])
+      .map(tag => tagNames[tag] || tag)
+      .join("・");
+
+    addInfo("タグ", tags);
+
+    if (song.satomiUrl) {
+      const link = document.createElement("a");
+      link.href = song.satomiUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "さとみくんの歌唱動画を聴く";
+      info.appendChild(link);
+    }
+
+    const label = document.createElement("label");
+    label.style.display = "block";
+    label.style.marginTop = "10px";
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = false;
+
+    label.appendChild(check);
+    label.appendChild(document.createTextNode(" 予習済み"));
+
+    info.appendChild(label);
+    item.appendChild(info);
     songList.appendChild(item);
   });
 }
 
-// ===== 1曲抽選 =====
-
-function drawSong() {
-  if (remainingSongs.length === 0) {
-    return null;
-  }
 
   const index = Math.floor(Math.random() * remainingSongs.length);
   const selected = remainingSongs[index];
