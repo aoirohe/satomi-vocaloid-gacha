@@ -176,8 +176,26 @@ const urlMap = {
   "ワールド・ランプシェード": "https://youtu.be/eC0vbedkczM?si=ConmbJX_WMcPC5-F"
 };
 
+const dualUrlMap = {
+  "乙女解剖": {
+    youtubeUrl: "https://youtu.be/PZ9OA1dTnls?si=laMU-H1FipYlDvQY",
+    niconicoUrl: "https://nico.ms/sm34573263?ref=other_cap_off"
+  },
+  "ヤキモチの答え": {
+    youtubeUrl: "https://youtu.be/_q6exgdVlDw?si=zCwxsKyYtJFRW42i",
+    niconicoUrl: "https://nico.ms/sm28065651?ref=other_cap_off"
+  },
+  "ロキ": {
+    youtubeUrl: "https://youtu.be/zt-jZ4L_Xyw?si=fLjD7j6fp8y8GkQi",
+    niconicoUrl: "https://nico.ms/sm32949396?ref=other_cap_off"
+  }
+};
+
 songs.forEach(song => {
-  song.satomiUrl = urlMap[song.title] || "";
+  if (dualUrlMap[song.title]) {
+    song.youtubeUrl = dualUrlMap[song.title].youtubeUrl;
+    song.niconicoUrl = dualUrlMap[song.title].niconicoUrl;
+  }
 });
 
 window.songs = songs;
