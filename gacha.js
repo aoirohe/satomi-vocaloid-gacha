@@ -198,7 +198,7 @@ function showResults() {
   results.forEach(song => {
     const card = document.createElement("div");
     card.className = `result-card ${getStatusClass(song)}`;
-
+card.style.animationDelay = `${results.indexOf(song) * 0.08}s`;
     const status = document.createElement("div");
     status.className = "result-label";
     status.textContent = getStatusLabel(song);
@@ -290,6 +290,16 @@ function playGacha(count) {
   }
 
   capsule.textContent = "💎";
+
+// ガチャの揺れアニメーション
+capsule.classList.remove("gacha-shake");
+void capsule.offsetWidth;
+capsule.classList.add("gacha-shake");
+
+// アニメーション終了後にクラスを戻す
+capsule.addEventListener("animationend", () => {
+  capsule.classList.remove("gacha-shake");
+}, { once: true });
 
   message.textContent =
     `${results.length}曲ゲット！ 残り${remainingSongs.length}曲`;
