@@ -944,3 +944,103 @@ a:hover {
     animation: none !important;
   }
 }
+
+/* =================================
+   MAGIC GACHA - SONG COLLECTION
+================================= */
+
+/* 曲一覧エリア */
+.collection-area {
+  background: linear-gradient(145deg, #fff8fd, #f4efff);
+  border: 3px solid white;
+}
+
+/* 曲カード共通 */
+.song-item {
+  position: relative;
+  border-radius: 16px !important;
+  padding: 15px !important;
+  margin: 14px 0 !important;
+  box-shadow: 0 4px 0 rgba(160, 120, 180, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* カードにホバー */
+.song-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 rgba(160, 120, 180, 0.18);
+}
+
+/* 歌ってみた投稿曲 */
+.song-item.status-cover {
+  background: linear-gradient(120deg, #fff5eb, #ffe2d0) !important;
+  border: 2px solid #e9b28d !important;
+}
+
+/* 歌枠曲 */
+.song-item.status-stream {
+  background: linear-gradient(120deg, #f8f1ff, #e9ddff) !important;
+  border: 2px solid #bda5e8 !important;
+}
+
+/* 予習候補曲 */
+.song-item.status-discovery {
+  background: linear-gradient(120deg, #f0f8ff, #dceeff) !important;
+  border: 2px solid #a9cce9 !important;
+}
+
+/* 曲名部分 */
+.song-heading {
+  display: block;
+  padding: 5px;
+  color: #805c98;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* 曲の詳細 */
+.song-info {
+  margin-top: 10px;
+  padding: 13px !important;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.65);
+}
+
+/* 予習済みチェック */
+.study-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  margin-top: 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.8);
+  color: #956fa9;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* リンク */
+.song-info a {
+  display: inline-block;
+  margin: 5px 8px 5px 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: white;
+  text-decoration: none;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .song-item {
+    padding: 12px !important;
+  }
+
+  .song-heading {
+    font-size: 14px;
+  }
+
+  .song-info {
+    padding: 10px !important;
+  }
+}
