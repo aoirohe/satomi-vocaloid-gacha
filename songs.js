@@ -198,5 +198,9 @@ songs.forEach(song => {
   }
 });
 
+songs.forEach(song => {
+  song.satomiUrl = urlMap[song.title] || "";
+});
+
 window.songs = songs;
 
