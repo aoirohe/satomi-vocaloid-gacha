@@ -372,4 +372,105 @@ tenButton.addEventListener("click", () => {
 // ===== 初期表示 =====
 
 showSongList();
+
+// ===== 予習データ管理 =====
+
+// バックアップを書き出す
+document.getElementById("export-study").addEventListener("click", () => {
+  const backup = {
+    version: 1,
+    studiedSongs: studiedSongs
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "satomi-study-backup.json";
+  a.click();
+
+  URL.revokeObjectURL(url);
+});
+
+// 読み込みボタン
+const importButton = document.getElementById("import-study");
+const importFile = document.getElementById("import-study-file");
+
+importButton.addEventListener("click", () => {
+  importFile.click();
+});
+
+// バックアップを復元
+importFile.addEventListener("change", () => {
+  const file = importFile.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const backup = JSON.parse(reader.result);
+
+      if (
+        backup.version !== 1 ||
+        !Array.isArray(backup.studiedSongs) ||
+        !backup.studiedSongs.every(title => typeof title === "string")
+      ) {
+        throw new Error("データ形式が違います");
+      }
+
+      const validTitles = new Set(songs.map(song => song.title));
+
+      studiedSongs = [...new Set(backup.studiedSongs)]
+        .filter(title => validTitles.has(title));
+
+      saveStudy();
+
+      document.querySelectorAll("#song-list .study-label input")
+        .forEach((check, index) => {
+          const song = songs[index];
+          if (song) {
+            check.checked = studiedSongs.includes(song.title);
+          }
+        });
+
+      updateStudyProgress();
+      alert("予習データを復元しました！🎀");
+
+    } catch (error) {
+      alert("読み込みに失敗しました。バックアップファイルを確認してね。");
+    }
+  };
+
+  reader.readAsText(file);
+  importFile.value = "";
+});
+
+// 予習データをリセット
+document.getElementById("reset-study").addEventListener("click", () => {
+  const confirmed = confirm(
+    "本当に予習データをリセットする？\nこの操作は取り消せないよ！"
+  );
+
+  if (!confirmed) return;
+
+  studiedSongs = [];
+  saveStudy();
+
+  document.querySelectorAll("#song-list .study-label input")
+    .forEach(check => {
+      check.checked = false;
+    });
+
+  updateStudyProgress();
+
+  alert("予習データをリセットしたよ！");
+});
+
 updateStudyProgress();
+
