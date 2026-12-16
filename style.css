@@ -435,3 +435,169 @@ footer {
   box-shadow: 4px 4px 0 #a8c9e4 !important;
 }
 
+
+/* =================================
+   MAGIC GACHA - DESIGN UP
+================================= */
+
+/* 背景を華やかに */
+body {
+  background-image:
+    radial-gradient(circle, rgba(222, 190, 239, 0.35) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 190, 216, 0.3) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #fff8fc, #f8f2ff, #fff7fb);
+  background-size: 26px 26px, 38px 38px, cover;
+  background-attachment: fixed;
+}
+
+/* メイン画面 */
+.container {
+  max-width: 850px;
+}
+
+/* タイトルを華やかに */
+.game-logo {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 5px #fff,
+    0 0 0 8px #ead5f1,
+    7px 7px 0 #d9c2e8;
+}
+
+.game-logo::before {
+  content: "✧  ✦  ✧";
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  color: #d7a6d9;
+  font-size: 18px;
+}
+
+/* セクションの窓 */
+.gacha-area,
+.result-area,
+.collection-area {
+  box-shadow:
+    0 5px 0 #e4cde9,
+    0 10px 25px rgba(174, 135, 190, 0.13);
+  position: relative;
+}
+
+/* 見出し */
+.window-heading {
+  letter-spacing: 4px;
+  text-shadow: 1px 2px 0 #fff;
+}
+
+/* ガチャカプセル */
+.capsule {
+  position: relative;
+  box-shadow:
+    0 8px 0 rgba(170, 120, 180, 0.18),
+    0 12px 25px rgba(180, 130, 190, 0.2);
+}
+
+/* カプセル周りのキラキラ */
+.capsule::before,
+.capsule::after {
+  content: "✦";
+  position: absolute;
+  color: #d8a6e9;
+  font-size: 28px;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.capsule::before {
+  top: -18px;
+  left: -22px;
+}
+
+.capsule::after {
+  bottom: -15px;
+  right: -22px;
+  animation-delay: 0.7s;
+}
+
+/* ガチャを回したときの揺れ */
+.capsule.gacha-shake {
+  animation: gachaShake 0.65s ease-in-out;
+}
+
+@keyframes gachaShake {
+  0% { transform: rotate(0deg) scale(1); }
+  15% { transform: rotate(-12deg) scale(1.08); }
+  30% { transform: rotate(12deg) scale(1.08); }
+  45% { transform: rotate(-10deg) scale(1.05); }
+  60% { transform: rotate(8deg) scale(1.05); }
+  75% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* キラキラの点滅 */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(25deg);
+  }
+}
+
+/* 結果カードの登場 */
+.result-card {
+  animation: cardAppear 0.45s ease-out both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ボタンを立体的に */
+.buttons button {
+  border: 2px solid white;
+  box-shadow: 0 5px 0 #d7b4df;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.buttons button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #d7b4df;
+}
+
+.buttons button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d7b4df;
+}
+
+/* 曲一覧の開閉 */
+.song-item {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.song-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 4px 0 rgba(180, 140, 190, 0.2);
+}
+
+/* スマホなどで動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  .capsule::before,
+  .capsule::after,
+  .result-card {
+    animation: none;
+  }
+
+  .capsule.gacha-shake {
+    animation: none;
+  }
+}
