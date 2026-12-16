@@ -414,3 +414,24 @@ footer {
   margin-top: 10px;
 }
 
+
+/* ===== ガチャ結果の分類別背景色 ===== */
+
+.result-card.status-cover {
+  background: linear-gradient(135deg, #fff3e9, #ffe0ca) !important;
+  border: 3px solid #e9b28d !important;
+  box-shadow: 4px 4px 0 #e8b995 !important;
+}
+
+.result-card.status-stream {
+  background: linear-gradient(135deg, #f4edff, #e5d9ff) !important;
+  border: 3px solid #bda5e8 !important;
+  box-shadow: 4px 4px 0 #b9a1df !important;
+}
+
+.result-card.status-discovery {
+  background: linear-gradient(135deg, #edf7ff, #dceeff) !important;
+  border: 3px solid #a9cce9 !important;
+  box-shadow: 4px 4px 0 #a8c9e4 !important;
+}
+
