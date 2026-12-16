@@ -33,24 +33,25 @@ function formatTags(tags) {
 function getSongStatus(song) {
   if (song.songStatus) return song.songStatus;
 
- const category = [
-  song.category,
-  song.type,
-  song.tags
-].flat().filter(Boolean).join(" ");
+  const category = [
+    song.category,
+    song.type,
+    song.tags
+  ].flat().filter(Boolean).join(" ");
 
-if (category.includes("歌枠")) return "stream";
   if (category.includes("歌枠")) return "stream";
 
   if (
     category.includes("歌ってみた") ||
-    category.includes("歌唱")
+    category.includes("歌唱") ||
+    category.includes("アルバム特典")
   ) {
     return "cover";
   }
 
   return "discovery";
 }
+
 
 
 function getStatusLabel(song) {
