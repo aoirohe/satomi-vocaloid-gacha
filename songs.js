@@ -88,6 +88,309 @@ const songs = [
 ];
 
 
+const addedSongs = [
+  {
+    title: "エンヴィーキャットウォーク",
+    artist: "トーマ",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm15956806"
+  },
+  {
+    title: "クイーンオブハート",
+    artist: "奏音69",
+    originalVocal: "巡音ルカ",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/jbVVlJU3Nqg?si=XG7-P4eAnbcM5SeD"
+  },
+  {
+    title: "東京テディベア",
+    artist: "Neru",
+    originalVocal: "鏡音リン",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/eSI7RsjZy1E?si=4hO1gi1nc_afOcR2"
+  },
+  {
+    title: "小夜子",
+    artist: "みきとP",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/dHm6BjJqIsE?si=eA33fybWjinVqNDw"
+  },
+  {
+    title: "ゴーストルール",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/KushW6zvazM?si=aPG6aT0QGDTD-7Za"
+  },
+  {
+    title: "ハイドアンド・シーク",
+    artist: "19 -iku-",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm24841816"
+  },
+  {
+    title: "エンゼルフィッシュ",
+    artist: "パトリチェフ",
+    originalVocal: "鏡音レン",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm21436114"
+  },
+  {
+    title: "シャルル",
+    artist: "バルーン",
+    originalVocal: "flower",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/TA5OFS_xX0c?si=PbuIKr1_eumUv--u"
+  },
+  {
+    title: "夏の半券",
+    artist: "みきとP",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/lYW5kdbMQUg?si=7r8SfhrziOKYcPMJ"
+  },
+  {
+    title: "サリシノハラ",
+    artist: "みきとP",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/fAbO6CV7Qko?si=FvolL_Foo_7aCPto"
+  },
+  {
+    title: "天ノ弱",
+    artist: "164",
+    originalVocal: "GUMI",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/2-zPY0vrpjQ?si=5cnzC2F3Uw4FHqRt"
+  },
+  {
+    title: "夜もすがら君想ふ",
+    artist: "TOKOTOKO（西沢さんP）",
+    originalVocal: "GUMI",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/sFhKP57Nk1U?si=8tIdrc1a3955pEz8"
+  },
+  {
+    title: "夕立のりぼん",
+    artist: "みきとP",
+    originalVocal: "MAYU",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/S-t2RgMpDvY?si=pX3GcPfI2KAMXBHD"
+  },
+  {
+    title: "シリョクケンサ",
+    artist: "40mP",
+    originalVocal: "GUMI",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/aB-pIUzPB-I?si=3H9z8riQ1MwaM2PU"
+  },
+  {
+    title: "しわ",
+    artist: "buzzG",
+    originalVocal: "GUMI",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/5-VIKa-8CoM?si=XtCcACcKJ0wY6BTd"
+  },
+  {
+    title: "ハロ／ハワユ",
+    artist: "ナノウ",
+    originalVocal: "初音ミク・GUMI",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/-M4sAQYi6r4?si=oNmUQS985YThCXGC"
+  },
+  {
+    title: "妄想感傷代償連盟",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/8pGRdRhjX3o?si=C-7E-1sjwNcZBkHF"
+  },
+  {
+    title: "Fire◎Flower",
+    artist: "halyosy",
+    originalVocal: "鏡音レン",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/myEsj-qf73A?si=mpQmoVOOQqHV374M"
+  },
+  {
+    title: "Calc.",
+    artist: "ジミーサムP",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm12050471"
+  },
+  {
+    title: "おじゃま虫",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm22872605"
+  },
+  {
+    title: "ストリーミングハート",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm23144598"
+  },
+  {
+    title: "ドミノ倒シ",
+    artist: "すこっぷ",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/2D2vcHw-5qc?si=66R5T2u9BunmyYa4"
+  },
+  {
+    title: "ロストワンの号哭",
+    artist: "Neru",
+    originalVocal: "鏡音リン",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/8oBV3jPTW4s?si=kZI_EOTivWrcwEEw"
+  },
+  {
+    title: "脱法ロック",
+    artist: "Neru",
+    originalVocal: "鏡音レン",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/u5mHVUwDf_0?si=32Nl2yGgSVhDFNVI"
+  },
+  {
+    title: "サマータイムレコード",
+    artist: "じん",
+    originalVocal: "IA",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/qB4xRKllyeI?si=smluxsYvnicChFtW"
+  },
+  {
+    title: "独りんぼエンヴィー",
+    artist: "koyori（電ポルP）",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/UKVioegPPds?si=mTVllorMeyNlyUwi"
+  },
+  {
+    title: "rain stops, good-bye",
+    artist: "におP",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm3075492"
+  },
+  {
+    title: "からくりピエロ",
+    artist: "40mP",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/xxFkW3PCT5M?si=S6aTgvwBQtYIKjXY"
+  },
+  {
+    title: "いかないで",
+    artist: "想太",
+    originalVocal: "歌愛ユキ",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/L0tcMxp8Iy8?si=o3NgM546r3FjpAZq"
+  },
+  {
+    title: "ベノム",
+    artist: "かいりきベア",
+    originalVocal: "flower",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/oRJBwaZ59fQ?si=ruafQBz_XV0-HT8T"
+  },
+  {
+    title: "弱虫モンブラン",
+    artist: "DECO*27",
+    originalVocal: "GUMI",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://www.nicovideo.jp/watch/sm10393864"
+  },
+  {
+    title: "吉原ラメント",
+    artist: "亜沙",
+    originalVocal: "重音テト",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/NKYqJ3UvjIk?si=At-6wP3MLkjklBDI"
+  },
+  {
+    title: "心拍数#0822",
+    artist: "蝶々P",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "歌枠",
+    tags: ["ボカロ", "歌枠"],
+    originalUrl: "https://youtu.be/q2PiY-5sTlE?si=crtIgi9LD_cwqRh6"
+  }
+];
+
+songs.push(...addedSongs);
+
+
 const urlMap = {
   // ニコニコ動画・ソロ
   "ヤキモチの答え": "https://nico.ms/sm28065651?ref=other_cap_off",
