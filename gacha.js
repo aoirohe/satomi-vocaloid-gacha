@@ -27,6 +27,8 @@ function formatTags(tags) {
     .join("・");
 }
 
+// ===== 本家リンク =====
+
 function addOriginalLink(container, song) {
   if (!song.originalUrl) return;
 
@@ -47,29 +49,23 @@ function addOriginalLink(container, song) {
   container.appendChild(p);
 }
 
-// ===== 曲一覧を表示 =====
+// ===== 曲一覧 =====
 
 function showSongList() {
   songList.replaceChildren();
 
   songs.forEach(song => {
     const item = document.createElement("details");
-
-    item.style.padding = "12px";
-    item.style.margin = "8px 0";
-    item.style.borderRadius = "12px";
-    item.style.background = "#fff0f7";
+    item.className = "song-item";
 
     const heading = document.createElement("summary");
-
-    heading.style.cursor = "pointer";
-    heading.style.fontWeight = "bold";
+    heading.className = "song-heading";
     heading.textContent = `${song.rarity || "R"}　${song.title}`;
 
     item.appendChild(heading);
 
     const info = document.createElement("div");
-    info.style.padding = "10px 4px";
+    info.className = "song-info";
 
     function addInfo(label, value) {
       const p = document.createElement("p");
@@ -85,11 +81,9 @@ function showSongList() {
     );
 
     addInfo("分類", song.category || song.type);
-
     addInfo("タグ", formatTags(song.tags));
 
     addOriginalLink(info, song);
-    // ===== 歌唱動画リンク =====
 
     if (song.youtubeUrl) {
       const a = document.createElement("a");
@@ -121,18 +115,13 @@ function showSongList() {
     }
 
     const label = document.createElement("label");
-
-    label.style.display = "block";
-    label.style.marginTop = "10px";
+    label.className = "study-label";
 
     const check = document.createElement("input");
-
     check.type = "checkbox";
 
     label.appendChild(check);
-    label.appendChild(
-      document.createTextNode(" 予習済み")
-    );
+    label.appendChild(document.createTextNode(" 予習済み"));
 
     info.appendChild(label);
 
@@ -144,56 +133,73 @@ function showSongList() {
 // ===== 1曲抽選 =====
 
 function drawSong() {
-  if (remainingSongs.length === 0) {
-    return null;
-  }
+  if (remainingSongs.length === 0) return null;
 
   const index = Math.floor(
     Math.random() * remainingSongs.length
   );
 
   const selected = remainingSongs[index];
-
   remainingSongs.splice(index, 1);
 
   return selected;
 }
 
-// ===== 結果を表示 =====
+// ===== レアリティ表示 =====
+
+function getRarityClass(rarity) {
+  const value = (rarity || "R").toUpperCase();
+
+  if (value === "SSR") return "rarity-ssr";
+  if (value === "SR") return "rarity-sr";
+
+  return "rarity-r";
+}
+
+function getRarityLabel(rarity) {
+  const value = (rarity || "R").toUpperCase();
+
+  if (value === "SSR") return "✦ SSR ✦ LEGEND";
+  if (value === "SR") return "✧ SR ✧ RARE";
+
+  return "♡ R ♡ DISCOVERY";
+}
+
+// ===== 結果表示 =====
 
 function showResults() {
   resultArea.replaceChildren();
 
   results.forEach(song => {
     const card = document.createElement("div");
+    card.className = `result-card ${getRarityClass(song.rarity)}`;
 
-    card.style.padding = "12px";
-    card.style.margin = "10px 0";
-    card.style.borderRadius = "14px";
-    card.style.background = "#fff0f7";
+    const rarity = document.createElement("div");
+    rarity.className = "result-rarity";
+    rarity.textContent = getRarityLabel(song.rarity);
 
-    const title = document.createElement("strong");
+    card.appendChild(rarity);
 
-    title.textContent = `${song.rarity || "R"}　${song.title}`;
+    const title = document.createElement("h3");
+    title.className = "result-title";
+    title.textContent = song.title;
 
     card.appendChild(title);
 
     const artist = document.createElement("p");
-
+    artist.className = "result-artist";
     artist.textContent =
       `原曲アーティスト：${song.artist || song.creator || "未登録"}`;
 
     card.appendChild(artist);
 
-    const tag = document.createElement("small");
-
+    const tag = document.createElement("p");
+    tag.className = "result-tags";
     tag.textContent = formatTags(song.tags);
 
     card.appendChild(tag);
 
     addOriginalLink(card, song);
-
-    // ===== 歌唱動画リンク =====
 
     if (song.youtubeUrl) {
       const p = document.createElement("p");
@@ -254,13 +260,11 @@ function playGacha(count) {
 
   for (let i = 0; i < count; i++) {
     const song = drawSong();
-
     if (!song) break;
-
     results.push(song);
   }
 
-  capsule.textContent = "💖";
+  capsule.textContent = "💎";
 
   message.textContent =
     `${results.length}曲ゲット！ 残り${remainingSongs.length}曲`;
