@@ -1,6 +1,40 @@
 
 // ===== ガチャの基本設定 =====
 
+// ===== 予習進捗の保存 =====
+const STUDY_KEY = "satomiGachaStudy";
+
+let studiedSongs = JSON.parse(
+  localStorage.getItem(STUDY_KEY) || "[]"
+);
+
+function saveStudy() {
+  localStorage.setItem(
+    STUDY_KEY,
+    JSON.stringify(studiedSongs)
+  );
+}
+
+function updateStudyProgress() {
+  const total = songs.length;
+  const count = studiedSongs.length;
+  const percent = total === 0 ? 0 : Math.round(count / total * 100);
+
+  const countElement = document.getElementById("study-count");
+  const barElement = document.getElementById("study-bar");
+  const percentElement = document.getElementById("study-percent");
+  const completeElement = document.getElementById("study-complete");
+
+  if (countElement) countElement.textContent = `${count} / ${total} 曲`;
+  if (barElement) barElement.style.width = `${percent}%`;
+  if (percentElement) percentElement.textContent = `${percent}%`;
+
+  if (completeElement) {
+    completeElement.textContent =
+      count === total ? "🎉 全曲コンプリート！！" : "✨ コンプリートを目指そう！";
+  }
+}
+
 let remainingSongs = [...songs];
 let results = [];
 
@@ -162,8 +196,26 @@ function showSongList() {
     const label = document.createElement("label");
     label.className = "study-label";
 
-    const check = document.createElement("input");
-    check.type = "checkbox";
+const check = document.createElement("input");
+check.type = "checkbox";
+
+check.checked = studiedSongs.includes(song.title);
+
+check.addEventListener("change", () => {
+  if (check.checked) {
+    if (!studiedSongs.includes(song.title)) {
+      studiedSongs.push(song.title);
+    }
+  } else {
+    studiedSongs = studiedSongs.filter(
+      title => title !== song.title
+    );
+  }
+
+  saveStudy();
+  updateStudyProgress();
+});
+
 
     label.appendChild(check);
     label.appendChild(document.createTextNode(" 予習済み"));
