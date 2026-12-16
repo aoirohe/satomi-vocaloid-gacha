@@ -27,6 +27,26 @@ function formatTags(tags) {
     .join("・");
 }
 
+function addOriginalLink(container, song) {
+  if (!song.originalUrl) return;
+
+  const p = document.createElement("p");
+  const a = document.createElement("a");
+
+  a.href = song.originalUrl;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+
+  const platform = song.originalUrl.includes("nicovideo.jp")
+    ? "ニコニコ動画"
+    : "YouTube";
+
+  a.textContent = `本家（${platform}）を聴く`;
+
+  p.appendChild(a);
+  container.appendChild(p);
+}
+
 // ===== 曲一覧を表示 =====
 
 function showSongList() {
@@ -68,6 +88,7 @@ function showSongList() {
 
     addInfo("タグ", formatTags(song.tags));
 
+    addOriginalLink(info, song);
     // ===== 歌唱動画リンク =====
 
     if (song.youtubeUrl) {
@@ -169,6 +190,8 @@ function showResults() {
     tag.textContent = formatTags(song.tags);
 
     card.appendChild(tag);
+
+    addOriginalLink(card, song);
 
     // ===== 歌唱動画リンク =====
 
