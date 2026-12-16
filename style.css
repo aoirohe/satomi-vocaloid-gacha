@@ -1044,3 +1044,55 @@ a:hover {
     padding: 10px !important;
   }
 }
+
+/* ===== 予習進捗デザイン ===== */
+
+.study-progress {
+  background: linear-gradient(135deg, #fff0f8, #f0e8ff);
+  border: 3px solid white;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+  box-shadow: 0 5px 0 #e4c9e8;
+}
+
+.study-progress h3 {
+  color: #b47ab8;
+  margin-top: 0;
+}
+
+#study-count {
+  color: #a16eb4;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.study-progress-track {
+  height: 18px;
+  background: #eadcf0;
+  border: 2px solid white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(150,100,170,0.15);
+}
+
+#study-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffafd1, #c7a9f3);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+#study-percent {
+  color: #d47eae;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+#study-complete {
+  color: #a77dbb;
+  font-weight: bold;
+}
+
