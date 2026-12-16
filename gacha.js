@@ -27,6 +27,38 @@ function formatTags(tags) {
     .join("・");
 }
 
+// ===== 曲の分類 =====
+
+function getSongStatus(song) {
+  if (song.songStatus) return song.songStatus;
+
+  // 以前のレアリティ情報を新しい分類に読み替える
+  const oldRarity = (song.rarity || "").toUpperCase();
+
+  if (oldRarity === "SSR") return "cover";
+  if (oldRarity === "SR") return "stream";
+
+  return "discovery";
+}
+
+function getStatusLabel(song) {
+  const status = getSongStatus(song);
+
+  if (status === "cover") return "🎤 歌ってみた投稿曲";
+  if (status === "stream") return "🎶 歌枠で歌った曲";
+
+  return "💎 予習候補曲";
+}
+
+function getStatusClass(song) {
+  const status = getSongStatus(song);
+
+  if (status === "cover") return "status-cover";
+  if (status === "stream") return "status-stream";
+
+  return "status-discovery";
+}
+
 // ===== 本家リンク =====
 
 function addOriginalLink(container, song) {
@@ -56,11 +88,11 @@ function showSongList() {
 
   songs.forEach(song => {
     const item = document.createElement("details");
-    item.className = "song-item";
+    item.className = `song-item ${getStatusClass(song)}`;
 
     const heading = document.createElement("summary");
     heading.className = "song-heading";
-    heading.textContent = `${song.rarity || "R"}　${song.title}`;
+    heading.textContent = `${getStatusLabel(song)}　${song.title}`;
 
     item.appendChild(heading);
 
@@ -145,26 +177,6 @@ function drawSong() {
   return selected;
 }
 
-// ===== レアリティ表示 =====
-
-function getRarityClass(rarity) {
-  const value = (rarity || "R").toUpperCase();
-
-  if (value === "SSR") return "rarity-ssr";
-  if (value === "SR") return "rarity-sr";
-
-  return "rarity-r";
-}
-
-function getRarityLabel(rarity) {
-  const value = (rarity || "R").toUpperCase();
-
-  if (value === "SSR") return "✦ SSR ✦ LEGEND";
-  if (value === "SR") return "✧ SR ✧ RARE";
-
-  return "♡ R ♡ DISCOVERY";
-}
-
 // ===== 結果表示 =====
 
 function showResults() {
@@ -172,13 +184,13 @@ function showResults() {
 
   results.forEach(song => {
     const card = document.createElement("div");
-    card.className = `result-card ${getRarityClass(song.rarity)}`;
+    card.className = `result-card ${getStatusClass(song)}`;
 
-    const rarity = document.createElement("div");
-    rarity.className = "result-rarity";
-    rarity.textContent = getRarityLabel(song.rarity);
+    const status = document.createElement("div");
+    status.className = "result-label";
+    status.textContent = getStatusLabel(song);
 
-    card.appendChild(rarity);
+    card.appendChild(status);
 
     const title = document.createElement("h3");
     title.className = "result-title";
