@@ -323,3 +323,100 @@ footer {
     font-size: 14px;
   }
 }
+
+
+/* ===== レアリティ別カード ===== */
+
+.result-card {
+  padding: 20px !important;
+  margin: 18px 0 !important;
+  border: 3px solid white !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 rgba(150, 110, 170, 0.2) !important;
+  transition: transform 0.2s;
+}
+
+.result-card:hover {
+  transform: translateY(-3px);
+}
+
+/* SSR：LEGEND */
+.result-card.rarity-ssr {
+  background: linear-gradient(135deg, #fff3d9, #ffe1ed) !important;
+  border-color: #e9bd71 !important;
+  box-shadow: 4px 4px 0 #d9b16d !important;
+}
+
+.rarity-ssr .result-rarity {
+  color: #a66b20;
+}
+
+/* SR：RARE */
+.result-card.rarity-sr {
+  background: linear-gradient(135deg, #f4eaff, #e8e0ff) !important;
+  border-color: #bda0e4 !important;
+  box-shadow: 4px 4px 0 #b49bd5 !important;
+}
+
+.rarity-sr .result-rarity {
+  color: #8060ae;
+}
+
+/* R：DISCOVERY */
+.result-card.rarity-r {
+  background: linear-gradient(135deg, #fff0f7, #ffe7f1) !important;
+  border-color: #e9b5d1 !important;
+  box-shadow: 4px 4px 0 #dca9c7 !important;
+}
+
+.rarity-r .result-rarity {
+  color: #bd6d96;
+}
+
+/* カード内の文字 */
+.result-rarity {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.result-title {
+  font-size: 21px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.result-artist,
+.result-tags {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.result-card a {
+  display: inline-block;
+  margin-top: 5px;
+}
+
+/* 曲一覧 */
+.song-item {
+  padding: 12px;
+  margin: 10px 0;
+  background: #fff0f7;
+  border: 2px solid #edcce4;
+}
+
+.song-heading {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.song-info {
+  padding: 10px 4px;
+}
+
+.study-label {
+  display: block;
+  margin-top: 10px;
+}
+
