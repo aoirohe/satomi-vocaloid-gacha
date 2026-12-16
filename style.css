@@ -327,6 +327,10 @@ footer {
 
 /* ===== レアリティ別カード ===== */
 
+
+/* ===== 曲の分類別カード ===== */
+
+/* 共通デザイン */
 .result-card {
   padding: 20px !important;
   margin: 18px 0 !important;
@@ -340,59 +344,50 @@ footer {
   transform: translateY(-3px);
 }
 
-/* SSR：LEGEND */
-.result-card.rarity-ssr {
-  background: linear-gradient(135deg, #fff3d9, #ffe1ed) !important;
-  border-color: #e9bd71 !important;
-  box-shadow: 4px 4px 0 #d9b16d !important;
+/* 歌ってみた投稿曲：オレンジ */
+.result-card.status-cover,
+.song-item.status-cover {
+  background: linear-gradient(135deg, #fff3e9, #ffe5d2);
+  border-color: #e9b28d;
 }
 
-.rarity-ssr .result-rarity {
-  color: #a66b20;
+/* 歌枠曲：ラベンダー */
+.result-card.status-stream,
+.song-item.status-stream {
+  background: linear-gradient(135deg, #f4edff, #e8ddff);
+  border-color: #bda5e8;
 }
 
-/* SR：RARE */
-.result-card.rarity-sr {
-  background: linear-gradient(135deg, #f4eaff, #e8e0ff) !important;
-  border-color: #bda0e4 !important;
-  box-shadow: 4px 4px 0 #b49bd5 !important;
+/* 予習候補曲：水色 */
+.result-card.status-discovery,
+.song-item.status-discovery {
+  background: linear-gradient(135deg, #edf7ff, #dceeff);
+  border-color: #a9cce9;
 }
 
-.rarity-sr .result-rarity {
-  color: #8060ae;
-}
-
-/* R：DISCOVERY */
-.result-card.rarity-r {
-  background: linear-gradient(135deg, #fff0f7, #ffe7f1) !important;
-  border-color: #e9b5d1 !important;
-  box-shadow: 4px 4px 0 #dca9c7 !important;
-}
-
-.rarity-r .result-rarity {
-  color: #bd6d96;
-}
-
-/* カード内の文字 */
-.result-rarity {
+/* 分類ラベル */
+.result-label {
   font-size: 12px;
   font-weight: bold;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   margin-bottom: 12px;
 }
 
+/* 曲名 */
 .result-title {
   font-size: 21px;
   margin: 8px 0;
   overflow-wrap: anywhere;
 }
 
+/* アーティスト・タグ */
 .result-artist,
 .result-tags {
   font-size: 13px;
   overflow-wrap: anywhere;
 }
 
+/* リンク */
 .result-card a {
   display: inline-block;
   margin-top: 5px;
@@ -402,7 +397,6 @@ footer {
 .song-item {
   padding: 12px;
   margin: 10px 0;
-  background: #fff0f7;
   border: 2px solid #edcce4;
 }
 
