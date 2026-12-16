@@ -1096,3 +1096,40 @@ a:hover {
   font-weight: bold;
 }
 
+
+/* ===== 予習データ管理ボタン ===== */
+
+.study-data-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.study-data-tools button {
+  padding: 10px 15px;
+  border: 2px solid white;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8c5df, #d8c5f5);
+  color: #805b99;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #ddc2e8;
+}
+
+.study-data-tools button:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .study-data-tools {
+    flex-direction: column;
+  }
+
+  .study-data-tools button {
+    width: 100%;
+  }
+}
+
+
