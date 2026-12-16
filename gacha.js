@@ -277,7 +277,46 @@ card.style.animationDelay = `${results.indexOf(song) * 0.08}s`;
     card.appendChild(tag);
 
     addOriginalLink(card, song);
+// ===== ガチャ結果の予習チェック =====
+const studyLabel = document.createElement("label");
+studyLabel.className = "study-label";
 
+const studyCheck = document.createElement("input");
+studyCheck.type = "checkbox";
+studyCheck.checked = studiedSongs.includes(song.title);
+
+studyCheck.addEventListener("change", () => {
+  if (studyCheck.checked) {
+    if (!studiedSongs.includes(song.title)) {
+      studiedSongs.push(song.title);
+    }
+  } else {
+    studiedSongs = studiedSongs.filter(
+      title => title !== song.title
+    );
+  }
+
+  saveStudy();
+  updateStudyProgress();
+
+  // 曲一覧側のチェックにも反映
+  const songChecks = document.querySelectorAll(
+    "#song-list .study-label input"
+  );
+
+  songChecks.forEach((check, index) => {
+    if (songs[index] && songs[index].title === song.title) {
+      check.checked = studyCheck.checked;
+    }
+  });
+});
+
+studyLabel.appendChild(studyCheck);
+studyLabel.appendChild(
+  document.createTextNode(" 予習済み")
+);
+
+card.appendChild(studyLabel);
     if (song.youtubeUrl) {
       const p = document.createElement("p");
       const a = document.createElement("a");
