@@ -372,3 +372,4 @@ tenButton.addEventListener("click", () => {
 // ===== 初期表示 =====
 
 showSongList();
+updateStudyProgress();
