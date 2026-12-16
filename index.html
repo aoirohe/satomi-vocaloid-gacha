@@ -4,44 +4,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>さとみくん ボカロ予習ガチャ</title>
+  <title>さとみくん歌ってみたツアー予習ガチャ</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <main class="container">
 
+    <!-- ===== タイトル ===== -->
     <header>
-      <p class="sub-title">SATOMI VOCALOID PROJECT</p>
-      <h1>🎀 歌みた予習ガチャ 🎀</h1>
-      <p>ライブで聴けるかも？気になる曲を予習しよう！</p>
+      <p class="sub-title">★ SATOMI VOCALOID PROJECT ★</p>
+
+      <div class="game-logo">
+        <span class="pixel-star">✦</span>
+        <h1>さとみくん<br>歌ってみたツアー<br>予習ガチャ</h1>
+        <span class="pixel-star">✦</span>
+      </div>
+
+      <p class="header-message">
+        ライブで出会えるかもしれない曲を探そう！
+      </p>
+
+      <div class="quest-label">
+        <span>QUEST START !</span>
+      </div>
     </header>
 
+    <!-- ===== ガチャ画面 ===== -->
     <section class="gacha-area">
+
+      <div class="window-heading">
+        <span>✧</span>
+        <span>MAGIC GACHA</span>
+        <span>✧</span>
+      </div>
+
+      <p class="gacha-description">
+        宝箱を開けて、次の出会いを見つけよう！
+      </p>
+
+      <div class="treasure-decoration">
+        <span>✦</span>
+        <span>◇</span>
+        <span>✦</span>
+      </div>
+
       <div id="capsule" class="capsule">🎁</div>
 
       <p id="message">何が出るかはお楽しみ！</p>
 
       <div class="buttons">
-        <button id="one-pull">1回ガチャ</button>
-        <button id="ten-pull">10連ガチャ</button>
+        <button id="one-pull">▶ 1回ガチャ</button>
+        <button id="ten-pull">▶ 10連ガチャ</button>
       </div>
+
+      <p class="gacha-footnote">
+        ✧ どんな曲に出会えるかな？ ✧
+      </p>
     </section>
 
+    <!-- ===== ガチャ結果 ===== -->
     <section class="result-area">
-      <h2>🎵 ガチャ結果</h2>
+
+      <div class="section-heading">
+        <span class="heading-icon">♪</span>
+        <h2>ガチャ結果</h2>
+      </div>
+
+      <p class="section-subtitle">YOUR TREASURE</p>
+
       <div id="results">
         <p>ここに結果が表示されるよ！</p>
       </div>
     </section>
 
+    <!-- ===== 曲一覧 ===== -->
     <section class="collection-area">
-      <h2>📖 曲一覧</h2>
+
+      <div class="section-heading">
+        <span class="heading-icon">📖</span>
+        <h2>曲一覧</h2>
+      </div>
+
+      <p class="section-subtitle">MUSIC COLLECTION</p>
+
       <div id="song-list"></div>
     </section>
 
+    <!-- ===== フッター ===== -->
     <footer>
-      <p>Have fun listening! ♡</p>
+      <p>✦ HAVE FUN LISTENING! ✦</p>
+      <p>Let's enjoy the music adventure ♡</p>
     </footer>
 
   </main>
