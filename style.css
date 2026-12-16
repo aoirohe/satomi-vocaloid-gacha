@@ -7,13 +7,18 @@
 body {
   margin: 0;
   font-family: "Arial", "Hiragino Kaku Gothic ProN", sans-serif;
-  background: linear-gradient(135deg, #fff0f6, #f3eaff, #ffffff);
-  color: #72516f;
+  background:
+    radial-gradient(circle at 15% 15%, #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 35%, #ffffff 0 2px, transparent 3px),
+    linear-gradient(135deg, #fff2f8, #f0eaff, #fff9fc);
+  background-size: 45px 45px, 65px 65px, cover;
+  color: #725779;
+  min-height: 100vh;
 }
 
 .container {
   width: 100%;
-  max-width: 600px;
+  max-width: 650px;
   margin: auto;
   padding: 25px 18px;
   text-align: center;
@@ -21,51 +26,81 @@ body {
 
 /* ===== タイトル ===== */
 header {
-  padding: 25px 10px;
+  padding: 30px 10px 25px;
 }
 
 .sub-title {
-  color: #c18ac7;
+  color: #a98bc9;
   font-size: 11px;
   letter-spacing: 3px;
+  font-weight: bold;
 }
 
 h1 {
-  color: #e58caf;
-  font-size: 25px;
-  line-height: 1.5;
+  color: #d77fa9;
+  font-size: 27px;
+  line-height: 1.6;
+  text-shadow: 2px 2px 0 #ffffff;
+  margin: 12px 0;
 }
 
 header p:last-child {
   font-size: 13px;
+  color: #9a80aa;
 }
 
 /* ===== ガチャエリア ===== */
 .gacha-area {
-  background: #ffffff;
-  border: 3px solid #f5d5e7;
-  border-radius: 25px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #ead9f5;
+  border-radius: 18px;
   padding: 30px 15px;
-  box-shadow: 0 7px 20px #e7c9e5;
+  box-shadow:
+    0 6px 0 #e5d3ef,
+    0 12px 25px rgba(175, 137, 190, 0.16);
 }
 
+.gacha-area::before {
+  content: "✦  ✧  ✦";
+  display: block;
+  color: #d9a5cf;
+  font-size: 17px;
+  letter-spacing: 12px;
+  margin-bottom: 12px;
+}
+
+/* ===== カプセル ===== */
 .capsule {
   width: 145px;
   height: 145px;
   margin: 10px auto 20px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffb9d5, #d9b9ff);
-  border: 7px solid #ffffff;
-  box-shadow: 0 5px 15px #d9b8d8;
+  background: linear-gradient(135deg, #ffc6df, #e2d0ff);
+  border: 6px solid #ffffff;
+  box-shadow:
+    0 0 0 3px #ead8f3,
+    0 7px 0 #d9c5e8;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 65px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 #message {
   font-size: 14px;
   color: #a47ca7;
+  line-height: 1.8;
 }
 
 /* ===== ボタン ===== */
@@ -78,33 +113,43 @@ header p:last-child {
 }
 
 button {
-  border: none;
-  border-radius: 30px;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
   padding: 14px 24px;
-  background: linear-gradient(135deg, #f5a9ca, #cba8f4);
+  background: linear-gradient(135deg, #f3aaca, #c9b0f0);
   color: white;
   font-size: 15px;
   font-weight: bold;
-  box-shadow: 0 4px 8px #e5c8e8;
+  box-shadow:
+    0 4px 0 #cda5d9,
+    0 6px 12px rgba(190, 145, 190, 0.2);
   cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
 }
 
 button:active {
-  transform: scale(0.96);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #cda5d9;
 }
 
 /* ===== 結果・曲一覧 ===== */
 .result-area,
 .collection-area {
-  background: #ffffff;
-  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #eadcf4;
+  border-radius: 16px;
   padding: 22px 15px;
-  margin-top: 22px;
-  box-shadow: 0 5px 15px #ead9ed;
+  margin-top: 24px;
+  box-shadow: 0 5px 15px rgba(190, 155, 200, 0.14);
 }
 
 h2 {
-  color: #d98cb7;
+  color: #cc83b0;
   font-size: 19px;
 }
 
@@ -117,6 +162,26 @@ h2 {
 
 footer {
   padding: 25px;
-  color: #c18ac7;
+  color: #b18ebd;
   font-size: 12px;
+}
+
+/* ===== スマホ対応 ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 18px 12px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .gacha-area {
+    padding: 25px 12px;
+  }
+
+  button {
+    padding: 13px 19px;
+    font-size: 14px;
+  }
 }
