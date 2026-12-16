@@ -815,3 +815,132 @@ a:hover {
     min-height: 48px;
   }
 }
+
+/* =================================
+   MAGIC GACHA - RESULT CARD UP
+================================= */
+
+/* 結果カード共通 */
+.result-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  margin: 22px 0 !important;
+  box-shadow:
+    0 6px 0 rgba(160, 120, 180, 0.2),
+    0 12px 25px rgba(160, 120, 180, 0.12) !important;
+  animation: cardAppear 0.5s ease-out both;
+}
+
+/* カード上部のキラキラ */
+.result-card::before {
+  content: "✦  ✧  ✦";
+  display: block;
+  text-align: right;
+  color: rgba(170, 120, 190, 0.7);
+  font-size: 19px;
+  letter-spacing: 8px;
+  margin-bottom: 12px;
+}
+
+/* カードに光沢 */
+.result-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255,255,255,0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: cardShine 1.2s ease-out 0.4s both;
+}
+
+/* 分類ごとの色を維持 */
+.result-card.status-cover {
+  background: linear-gradient(135deg, #fff5eb, #ffe0c9) !important;
+  border: 3px solid #e9b28d !important;
+}
+
+.result-card.status-stream {
+  background: linear-gradient(135deg, #f8f1ff, #e5d9ff) !important;
+  border: 3px solid #bda5e8 !important;
+}
+
+.result-card.status-discovery {
+  background: linear-gradient(135deg, #f0f8ff, #dceeff) !important;
+  border: 3px solid #a9cce9 !important;
+}
+
+/* 曲名 */
+.result-title {
+  font-size: 23px;
+  line-height: 1.5;
+  color: #79518f;
+  text-shadow: 1px 2px 0 white;
+}
+
+/* 分類ラベル */
+.result-label {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.7);
+  color: #966eaa;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* アーティスト */
+.result-artist {
+  color: #92799f;
+  margin: 8px 0;
+}
+
+/* カード登場 */
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 光が流れる */
+@keyframes cardShine {
+  from {
+    left: -100%;
+  }
+  to {
+    left: 150%;
+  }
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .result-card {
+    padding: 18px !important;
+  }
+
+  .result-title {
+    font-size: 19px;
+  }
+}
+
+/* 動きを減らしたい端末への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .result-card,
+  .result-card::after {
+    animation: none !important;
+  }
+}
