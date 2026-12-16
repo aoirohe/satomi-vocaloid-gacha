@@ -68,39 +68,37 @@ function showSongList() {
 
     addInfo("タグ", formatTags(song.tags));
 
-    if (song.youtubeUrl && song.niconicoUrl) {
-  const youtube = document.createElement("p");
-  const youtubeLink = document.createElement("a");
+    // ===== 歌唱動画リンク =====
 
-  youtubeLink.href = song.youtubeUrl;
-  youtubeLink.target = "_blank";
-  youtubeLink.rel = "noopener noreferrer";
-  youtubeLink.textContent = "YouTubeで聴く";
+    if (song.youtubeUrl) {
+      const a = document.createElement("a");
+      a.href = song.youtubeUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "YouTubeで聴く";
+      info.appendChild(a);
+    }
 
-  youtube.appendChild(youtubeLink);
-  info.appendChild(youtube);
+    if (song.niconicoUrl) {
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = song.niconicoUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "ニコニコ動画で聴く";
+      p.appendChild(a);
+      info.appendChild(p);
+    }
 
-  const niconico = document.createElement("p");
-  const niconicoLink = document.createElement("a");
+    if (!song.youtubeUrl && !song.niconicoUrl && song.satomiUrl) {
+      const a = document.createElement("a");
+      a.href = song.satomiUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "さとみくんの歌唱動画を聴く";
+      info.appendChild(a);
+    }
 
-  niconicoLink.href = song.niconicoUrl;
-  niconicoLink.target = "_blank";
-  niconicoLink.rel = "noopener noreferrer";
-  niconicoLink.textContent = "ニコニコ動画で聴く";
-
-  niconico.appendChild(niconicoLink);
-  info.appendChild(niconico);
-
-} else if (song.satomiUrl) {
-  const link = document.createElement("a");
-
-  link.href = song.satomiUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "さとみくんの歌唱動画を聴く";
-
-  info.appendChild(link);
-}
     const label = document.createElement("label");
 
     label.style.display = "block";
@@ -172,8 +170,36 @@ function showResults() {
 
     card.appendChild(tag);
 
-    if (song.satomiUrl) {
-      const link = document.createElement("p");
+    // ===== 歌唱動画リンク =====
+
+    if (song.youtubeUrl) {
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+
+      a.href = song.youtubeUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "YouTubeで聴く";
+
+      p.appendChild(a);
+      card.appendChild(p);
+    }
+
+    if (song.niconicoUrl) {
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+
+      a.href = song.niconicoUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "ニコニコ動画で聴く";
+
+      p.appendChild(a);
+      card.appendChild(p);
+    }
+
+    if (!song.youtubeUrl && !song.niconicoUrl && song.satomiUrl) {
+      const p = document.createElement("p");
       const a = document.createElement("a");
 
       a.href = song.satomiUrl;
@@ -181,8 +207,8 @@ function showResults() {
       a.rel = "noopener noreferrer";
       a.textContent = "歌唱動画を聴く";
 
-      link.appendChild(a);
-      card.appendChild(link);
+      p.appendChild(a);
+      card.appendChild(p);
     }
 
     resultArea.appendChild(card);
