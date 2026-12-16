@@ -1,4 +1,9 @@
 
+/* =================================
+   さとみくん歌ってみたツアー予習ガチャ
+   PASTEL FANTASY RPG
+================================= */
+
 /* ===== 基本設定 ===== */
 * {
   box-sizing: border-box;
@@ -6,97 +11,171 @@
 
 body {
   margin: 0;
-  font-family: "Arial", "Hiragino Kaku Gothic ProN", sans-serif;
-  color: #765c83;
   min-height: 100vh;
-
-  background-color: #fff5fb;
+  font-family: "Arial", "Hiragino Kaku Gothic ProN", sans-serif;
+  color: #76577f;
+  background-color: #fff1f8;
   background-image:
     radial-gradient(#ffffff 2px, transparent 2px),
-    linear-gradient(135deg, #fff0f7, #f1eaff, #fff8fc);
-  background-size: 28px 28px, cover;
+    linear-gradient(135deg, #ffeaf5, #eee5ff, #fff5fa);
+  background-size: 24px 24px, cover;
 }
 
 .container {
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   margin: auto;
-  padding: 25px 18px;
+  padding: 30px 18px;
   text-align: center;
 }
 
 /* ===== タイトル ===== */
 header {
-  padding: 30px 10px;
+  padding: 25px 8px 35px;
 }
 
 .sub-title {
-  color: #a68ac5;
+  color: #9e7ab7;
   font-size: 11px;
-  letter-spacing: 3px;
   font-weight: bold;
+  letter-spacing: 3px;
 }
 
-h1 {
-  color: #d77da9;
+.game-logo {
+  position: relative;
+  margin: 22px auto;
+  padding: 22px 10px;
+  background: #fffaff;
+  border: 4px solid #d8b9e8;
+  box-shadow:
+    0 6px 0 #c8a6dc,
+    0 10px 0 #f5d9eb;
+}
+
+.game-logo h1 {
+  margin: 0;
+  color: #d66f9e;
   font-size: 27px;
-  line-height: 1.5;
-  text-shadow: 2px 2px 0 white;
-  margin: 15px 0;
+  line-height: 1.65;
+  text-shadow: 2px 2px 0 #f8ddeb;
 }
 
-header p:last-child {
-  font-size: 13px;
-  color: #9c82a9;
+.pixel-star {
+  position: absolute;
+  top: 12px;
+  color: #b48bd0;
+  font-size: 23px;
+}
+
+.pixel-star:first-child {
+  left: 12px;
+}
+
+.pixel-star:last-child {
+  right: 12px;
+}
+
+.header-message {
+  color: #967da5;
+  font-size: 14px;
   line-height: 1.8;
 }
 
-/* ===== ガチャエリア ===== */
-.gacha-area {
-  position: relative;
-  background: #fffafd;
-  border: 4px solid #e6d3f1;
-  border-radius: 12px;
-  padding: 32px 15px;
-  box-shadow:
-    0 6px 0 #d8c3e8,
-    0 10px 0 #f8e8f4,
-    0 14px 25px rgba(174, 137, 190, 0.18);
-}
-
-/* ゲーム風の飾り */
-.gacha-area::before {
-  content: "✦  MAGIC GACHA  ✦";
-  display: block;
-  color: #bd91c9;
+.quest-label {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 22px;
+  color: white;
+  background: #b99bd7;
+  border: 3px solid white;
+  box-shadow: 0 4px 0 #9473b5;
   font-size: 12px;
   font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
+  letter-spacing: 2px;
 }
 
-/* ===== カプセル ===== */
-.capsule {
-  width: 150px;
-  height: 150px;
-  margin: 12px auto 25px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 25%, #ffe5f3, transparent 35%),
-    linear-gradient(135deg, #f5a9d3, #cdb4f5);
-  border: 6px solid white;
-  outline: 4px solid #e5d3f0;
+/* ===== 共通ウィンドウ ===== */
+.gacha-area,
+.result-area,
+.collection-area {
+  position: relative;
+  margin-top: 28px;
+  padding: 25px 18px;
+  background: #fffaff;
+  border: 4px solid #d8c0e9;
+  border-radius: 0;
   box-shadow:
-    0 7px 0 #d9c4e8,
-    0 12px 20px rgba(170, 130, 190, 0.2);
+    0 6px 0 #c9addd,
+    0 10px 0 #f6ddec,
+    0 15px 24px rgba(150, 110, 170, 0.13);
+}
+
+/* ===== ガチャ画面 ===== */
+.gacha-area {
+  padding: 30px 18px;
+}
+
+.window-heading {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 65px;
-  animation: float 3s ease-in-out infinite;
+  gap: 14px;
+  color: #a47cbd;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
 
-@keyframes float {
+.window-heading span {
+  color: #d58bb8;
+  font-size: 19px;
+}
+
+.gacha-description {
+  color: #967ba5;
+  font-size: 13px;
+  margin: 18px 0;
+}
+
+.treasure-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 20px 0;
+  color: #d99ac5;
+  font-size: 24px;
+}
+
+.treasure-decoration span:nth-child(2) {
+  color: #a98bd2;
+  font-size: 31px;
+}
+
+/* ===== ガチャ本体 ===== */
+.capsule {
+  width: 160px;
+  height: 160px;
+  margin: 20px auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(135deg, #ffd0e8, #d8c0ff);
+  border: 6px solid white;
+  outline: 4px solid #c9a8df;
+
+  border-radius: 12px;
+  box-shadow:
+    0 7px 0 #b995d2,
+    0 12px 20px rgba(150, 110, 180, 0.2);
+
+  font-size: 70px;
+  animation: treasure-float 3s ease-in-out infinite;
+}
+
+@keyframes treasure-float {
   0%, 100% {
     transform: translateY(0);
   }
@@ -106,32 +185,33 @@ header p:last-child {
 }
 
 #message {
+  color: #9776a7;
   font-size: 15px;
-  color: #9876a6;
-  line-height: 1.8;
   font-weight: bold;
+  line-height: 1.8;
 }
 
-/* ===== ボタン ===== */
+/* ===== ガチャボタン ===== */
 .buttons {
   display: flex;
   justify-content: center;
-  gap: 14px;
-  margin-top: 28px;
   flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
 }
 
 button {
-  border: 3px solid white;
-  border-radius: 8px;
-  padding: 14px 24px;
-  background: linear-gradient(135deg, #f3a4cb, #c4a4ec);
+  min-width: 145px;
+  padding: 15px 18px;
   color: white;
+  background: linear-gradient(135deg, #ed9fc7, #b99ce0);
+  border: 3px solid white;
+  border-radius: 0;
+  box-shadow:
+    0 5px 0 #a982c4,
+    0 8px 0 #e8c9e5;
   font-size: 15px;
   font-weight: bold;
-  box-shadow:
-    0 5px 0 #bd91ce,
-    0 8px 12px rgba(180, 130, 190, 0.2);
   cursor: pointer;
   transition: transform 0.12s, filter 0.12s;
 }
@@ -143,26 +223,40 @@ button:hover {
 
 button:active {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 #bd91ce;
+  box-shadow: 0 1px 0 #a982c4;
+}
+
+.gacha-footnote {
+  margin: 28px 0 0;
+  color: #b08cbd;
+  font-size: 12px;
 }
 
 /* ===== 結果・曲一覧 ===== */
-.result-area,
-.collection-area {
-  background: #fffafd;
-  border: 3px solid #e8d8f2;
-  border-radius: 12px;
-  padding: 22px 15px;
-  margin-top: 26px;
-  box-shadow:
-    0 5px 0 #dfcde9,
-    0 9px 18px rgba(180, 145, 195, 0.13);
+.section-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
-h2 {
-  color: #ce83b0;
-  font-size: 20px;
-  text-shadow: 1px 1px white;
+.section-heading h2 {
+  margin: 5px 0;
+  color: #cf7fa9;
+  font-size: 21px;
+}
+
+.heading-icon {
+  color: #a888cc;
+  font-size: 25px;
+}
+
+.section-subtitle {
+  margin: 8px 0 22px;
+  color: #b092c2;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
 
 #results,
@@ -172,45 +266,60 @@ h2 {
   line-height: 1.8;
 }
 
-/* 結果のリンク */
+/* 結果カード・曲一覧の各項目 */
+#results > div,
+#song-list > div {
+  padding: 16px;
+  margin: 12px 0;
+  background: #fff0f7;
+  border: 2px solid #edcce4;
+  box-shadow: 3px 3px 0 #e5d1ed;
+}
+
 #results a,
 #song-list a {
-  color: #8961c5;
+  color: #8055bd;
   font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
 /* ===== フッター ===== */
 footer {
-  padding: 28px;
-  color: #ad8cbd;
+  padding: 35px 10px 20px;
+  color: #a888bd;
   font-size: 12px;
+  letter-spacing: 1px;
 }
 
 /* ===== スマホ対応 ===== */
 @media (max-width: 480px) {
   .container {
-    padding: 18px 12px;
+    padding: 22px 13px;
   }
 
-  header {
-    padding: 25px 5px;
-  }
-
-  h1 {
+  .game-logo h1 {
     font-size: 23px;
   }
 
-  .gacha-area {
-    padding: 27px 12px;
+  .gacha-area,
+  .result-area,
+  .collection-area {
+    padding: 23px 13px;
+  }
+
+  .capsule {
+    width: 145px;
+    height: 145px;
+    font-size: 62px;
+  }
+
+  .buttons {
+    gap: 13px;
   }
 
   button {
-    padding: 13px 19px;
+    min-width: 125px;
+    padding: 14px 12px;
     font-size: 14px;
-  }
-
-  .result-area,
-  .collection-area {
-    padding: 20px 13px;
   }
 }
