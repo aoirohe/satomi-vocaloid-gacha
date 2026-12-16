@@ -7,18 +7,19 @@
 body {
   margin: 0;
   font-family: "Arial", "Hiragino Kaku Gothic ProN", sans-serif;
-  background:
-    radial-gradient(circle at 15% 15%, #ffffff 0 2px, transparent 3px),
-    radial-gradient(circle at 85% 35%, #ffffff 0 2px, transparent 3px),
-    linear-gradient(135deg, #fff2f8, #f0eaff, #fff9fc);
-  background-size: 45px 45px, 65px 65px, cover;
-  color: #725779;
+  color: #765c83;
   min-height: 100vh;
+
+  background-color: #fff5fb;
+  background-image:
+    radial-gradient(#ffffff 2px, transparent 2px),
+    linear-gradient(135deg, #fff0f7, #f1eaff, #fff8fc);
+  background-size: 28px 28px, cover;
 }
 
 .container {
   width: 100%;
-  max-width: 650px;
+  max-width: 680px;
   margin: auto;
   padding: 25px 18px;
   text-align: center;
@@ -26,61 +27,68 @@ body {
 
 /* ===== タイトル ===== */
 header {
-  padding: 30px 10px 25px;
+  padding: 30px 10px;
 }
 
 .sub-title {
-  color: #a98bc9;
+  color: #a68ac5;
   font-size: 11px;
   letter-spacing: 3px;
   font-weight: bold;
 }
 
 h1 {
-  color: #d77fa9;
+  color: #d77da9;
   font-size: 27px;
-  line-height: 1.6;
-  text-shadow: 2px 2px 0 #ffffff;
-  margin: 12px 0;
+  line-height: 1.5;
+  text-shadow: 2px 2px 0 white;
+  margin: 15px 0;
 }
 
 header p:last-child {
   font-size: 13px;
-  color: #9a80aa;
+  color: #9c82a9;
+  line-height: 1.8;
 }
 
 /* ===== ガチャエリア ===== */
 .gacha-area {
   position: relative;
-  background: rgba(255, 255, 255, 0.92);
-  border: 3px solid #ead9f5;
-  border-radius: 18px;
-  padding: 30px 15px;
+  background: #fffafd;
+  border: 4px solid #e6d3f1;
+  border-radius: 12px;
+  padding: 32px 15px;
   box-shadow:
-    0 6px 0 #e5d3ef,
-    0 12px 25px rgba(175, 137, 190, 0.16);
+    0 6px 0 #d8c3e8,
+    0 10px 0 #f8e8f4,
+    0 14px 25px rgba(174, 137, 190, 0.18);
 }
 
+/* ゲーム風の飾り */
 .gacha-area::before {
-  content: "✦  ✧  ✦";
+  content: "✦  MAGIC GACHA  ✦";
   display: block;
-  color: #d9a5cf;
-  font-size: 17px;
-  letter-spacing: 12px;
-  margin-bottom: 12px;
+  color: #bd91c9;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
 }
 
 /* ===== カプセル ===== */
 .capsule {
-  width: 145px;
-  height: 145px;
-  margin: 10px auto 20px;
+  width: 150px;
+  height: 150px;
+  margin: 12px auto 25px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffc6df, #e2d0ff);
-  border: 6px solid #ffffff;
+  background:
+    radial-gradient(circle at 35% 25%, #ffe5f3, transparent 35%),
+    linear-gradient(135deg, #f5a9d3, #cdb4f5);
+  border: 6px solid white;
+  outline: 4px solid #e5d3f0;
   box-shadow:
-    0 0 0 3px #ead8f3,
-    0 7px 0 #d9c5e8;
+    0 7px 0 #d9c4e8,
+    0 12px 20px rgba(170, 130, 190, 0.2);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -93,64 +101,68 @@ header p:last-child {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
   }
 }
 
 #message {
-  font-size: 14px;
-  color: #a47ca7;
+  font-size: 15px;
+  color: #9876a6;
   line-height: 1.8;
+  font-weight: bold;
 }
 
 /* ===== ボタン ===== */
 .buttons {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-top: 25px;
+  gap: 14px;
+  margin-top: 28px;
   flex-wrap: wrap;
 }
 
 button {
-  border: 2px solid #ffffff;
-  border-radius: 10px;
+  border: 3px solid white;
+  border-radius: 8px;
   padding: 14px 24px;
-  background: linear-gradient(135deg, #f3aaca, #c9b0f0);
+  background: linear-gradient(135deg, #f3a4cb, #c4a4ec);
   color: white;
   font-size: 15px;
   font-weight: bold;
   box-shadow:
-    0 4px 0 #cda5d9,
-    0 6px 12px rgba(190, 145, 190, 0.2);
+    0 5px 0 #bd91ce,
+    0 8px 12px rgba(180, 130, 190, 0.2);
   cursor: pointer;
-  transition: transform 0.15s, filter 0.15s;
+  transition: transform 0.12s, filter 0.12s;
 }
 
 button:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
   transform: translateY(-2px);
 }
 
 button:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #cda5d9;
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #bd91ce;
 }
 
 /* ===== 結果・曲一覧 ===== */
 .result-area,
 .collection-area {
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid #eadcf4;
-  border-radius: 16px;
+  background: #fffafd;
+  border: 3px solid #e8d8f2;
+  border-radius: 12px;
   padding: 22px 15px;
-  margin-top: 24px;
-  box-shadow: 0 5px 15px rgba(190, 155, 200, 0.14);
+  margin-top: 26px;
+  box-shadow:
+    0 5px 0 #dfcde9,
+    0 9px 18px rgba(180, 145, 195, 0.13);
 }
 
 h2 {
-  color: #cc83b0;
-  font-size: 19px;
+  color: #ce83b0;
+  font-size: 20px;
+  text-shadow: 1px 1px white;
 }
 
 #results,
@@ -160,9 +172,17 @@ h2 {
   line-height: 1.8;
 }
 
+/* 結果のリンク */
+#results a,
+#song-list a {
+  color: #8961c5;
+  font-weight: bold;
+}
+
+/* ===== フッター ===== */
 footer {
-  padding: 25px;
-  color: #b18ebd;
+  padding: 28px;
+  color: #ad8cbd;
   font-size: 12px;
 }
 
@@ -172,16 +192,25 @@ footer {
     padding: 18px 12px;
   }
 
+  header {
+    padding: 25px 5px;
+  }
+
   h1 {
     font-size: 23px;
   }
 
   .gacha-area {
-    padding: 25px 12px;
+    padding: 27px 12px;
   }
 
   button {
     padding: 13px 19px;
     font-size: 14px;
+  }
+
+  .result-area,
+  .collection-area {
+    padding: 20px 13px;
   }
 }
