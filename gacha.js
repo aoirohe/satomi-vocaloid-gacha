@@ -29,17 +29,24 @@ function formatTags(tags) {
 
 // ===== 曲の分類 =====
 
+
 function getSongStatus(song) {
   if (song.songStatus) return song.songStatus;
 
-  // 以前のレアリティ情報を新しい分類に読み替える
-  const oldRarity = (song.rarity || "").toUpperCase();
+  const category = song.category || song.type || "";
 
-  if (oldRarity === "SSR") return "cover";
-  if (oldRarity === "SR") return "stream";
+  if (category.includes("歌枠")) return "stream";
+
+  if (
+    category.includes("歌ってみた") ||
+    category.includes("歌唱")
+  ) {
+    return "cover";
+  }
 
   return "discovery";
 }
+
 
 function getStatusLabel(song) {
   const status = getSongStatus(song);
