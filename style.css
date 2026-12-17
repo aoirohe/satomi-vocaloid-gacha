@@ -1133,3 +1133,17 @@ a:hover {
 }
 
 
+/* ===== 非公式表記 ===== */
+.site-footer {
+  text-align: center;
+  padding: 24px 12px;
+  margin-top: 30px;
+  color: #8b789e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
