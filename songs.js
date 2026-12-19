@@ -385,7 +385,16 @@ const addedSongs = [
     category: "歌枠",
     tags: ["ボカロ", "歌枠"],
     originalUrl: "https://youtu.be/q2PiY-5sTlE?si=crtIgi9LD_cwqRh6"
-  }
+  },
+  {
+  title: "1925",
+  artist: "T-POCKET",
+  originalVocal: "初音ミク",
+  rarity: "R",
+  category: "歌枠",
+  tags: ["ボカロ", "歌枠", "ニコニコ動画"],
+  originalUrl: "https://nico.ms/sm8430328?ref=other_cap_off"
+}
 ];
 
 songs.push(...addedSongs);
