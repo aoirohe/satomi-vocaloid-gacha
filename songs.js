@@ -394,7 +394,7 @@ const addedSongs = [
   category: "歌枠",
   tags: ["ボカロ", "歌枠", "ニコニコ動画"],
   originalUrl: "https://nico.ms/sm8430328?ref=other_cap_off"
-}
+},
   {
   title: "Dear",
   artist: "19's Sound Factory",
