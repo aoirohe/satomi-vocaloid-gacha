@@ -416,7 +416,43 @@ const addedSongs = [
   tags: ["ボカロ", "候補曲", "ニコニコ動画"],
   originalUrl: "https://nico.ms/sm7696158"
 },
-];
+    {
+    title: "愛言葉Ⅱ",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "候補曲",
+    tags: ["ボカロ", "候補曲", "ニコニコ動画"],
+    originalUrl: "https://nico.ms/sm21986543"
+  },
+  {
+    title: "愛言葉Ⅲ",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "候補曲",
+    tags: ["ボカロ", "候補曲", "YouTube"],
+    originalUrl: "https://youtu.be/WptXk39wiIQ"
+  },
+  {
+    title: "愛言葉Ⅳ",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "候補曲",
+    tags: ["ボカロ", "候補曲", "YouTube"],
+    originalUrl: "https://youtu.be/aHNWL7MBXoc"
+  },
+  {
+    title: "愛言葉Ⅴ",
+    artist: "DECO*27",
+    originalVocal: "初音ミク",
+    rarity: "R",
+    category: "候補曲",
+    tags: ["ボカロ", "候補曲", "YouTube"],
+    originalUrl: "https://youtu.be/hK82hfN_ymQ"
+}
+    ];
 
 songs.push(...addedSongs);
 
