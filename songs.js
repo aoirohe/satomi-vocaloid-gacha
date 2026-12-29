@@ -395,6 +395,27 @@ const addedSongs = [
   tags: ["ボカロ", "歌枠", "ニコニコ動画"],
   originalUrl: "https://nico.ms/sm8430328?ref=other_cap_off"
 }
+  {
+  title: "Dear",
+  artist: "19's Sound Factory",
+  category: "候補曲",
+  tags: ["ボカロ", "候補曲", "ニコニコ動画"],
+  originalUrl: "https://nico.ms/sm2651288"
+},
+{
+  title: "ケッペキショウ",
+  artist: "すこっぷ",
+  category: "候補曲",
+  tags: ["ボカロ", "候補曲", "ニコニコ動画"],
+  originalUrl: "https://youtu.be/6kkSexCUzeA"
+},
+{
+  title: "愛言葉",
+  artist: "DECO*27",
+  category: "候補曲",
+  tags: ["ボカロ", "候補曲", "ニコニコ動画"],
+  originalUrl: "https://nico.ms/sm7696158"
+},
 ];
 
 songs.push(...addedSongs);
